@@ -1,0 +1,20 @@
+// Java only, don't call native, return 1
+    Rust (66,037 :: 66,037) : 40,475,100 ns
+    Rust (66,037 :: 66,037) : 38,829,400 ns
+    Rust (66,037 :: 66,037) : 39,213,300 ns
+    Rust (66,037 :: 66,037) : 40,046,100 ns
+// CharBuffer.wrap(text.toCharArray());
+    Rust (66,037 :: 66,037) : 46,495,700 ns
+    Rust (66,037 :: 66,037) : 48,966,300 ns
+    Rust (66,037 :: 66,037) : 57,240,500 ns
+    Rust (66,037 :: 66,037) : 49,624,700 ns
+// ByteBuffer bbuf = ByteBuffer.wrap(text.getBytes(StandardCharsets.UTF_16BE));
+    Rust (66,037 :: 66,037) : 80,551,900 ns
+    Rust (66,037 :: 66,037) : 87,959,600 ns
+    Rust (66,037 :: 66,037) : 87,151,300 ns
+    Rust (66,037 :: 66,037) : 86,790,400 ns
+// ByteBuffer bbuf = ByteBuffer.wrap(text.getBytes(StandardCharsets.UTF_16));
+    Rust (66,037 :: 66,037) : 86,094,200 ns
+    Rust (66,037 :: 66,037) : 80,947,600 ns
+    Rust (66,037 :: 66,037) : 86,563,500 ns
+    Rust (66,037 :: 66,037) : 81,506,500 ns

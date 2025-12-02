@@ -1,0 +1,14 @@
+    ICU4J(66,037 :: 1,189,238) : 94,930,400 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 64,548,000 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 96,967,500 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 69,569,600 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 87,148,100 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 71,149,500 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 84,935,400 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 73,460,000 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 90,388,400 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 60,044,800 ns // rebuilt BreakIterator

@@ -1,0 +1,162 @@
+Locale and WordSegmenter created for each string
+
+    Rust (66,037 :: 1,255,275) : 143,528,700 ns
+    Rust (66,037 :: 1,255,275) : 134,939,100 ns
+    Rust (66,037 :: 1,255,275) : 139,702,500 ns
+
+===============
+
+StringJoiner, only called once, with the full file
+
+    Rust (0 :: 1,240,748) : 32,479,000 ns
+    Rust (0 :: 1,240,748) : 32,515,400 ns
+    Rust (0 :: 1,240,748) : 32,473,100 ns
+
+StringJoiner, only called once, with the full file, then LINE times with empty string
+
+    Rust (66,037 :: 1,240,748) : 91,433,900 ns
+    Rust (66,037 :: 1,240,748) : 91,171,300 ns
+    Rust (66,037 :: 1,240,748) : 91,383,200 ns
+
+StringJoiner, only called once, with the full file, then LINE times with empty string
+In Rust test if string is empty
+    Rust (66,037 :: 1,240,748) : 48,567,000 ns
+    Rust (66,037 :: 1,240,748) : 38,874,400 ns
+    Rust (66,037 :: 1,240,748) : 40,484,800 ns
+    Rust (66,037 :: 1,240,748) : 39,270,500 ns
+
+JNI, called LINE times with empty string
+//  let rust_str: String =
+//      env.get_string(text).expect("Couldn't get java string!").into();
+
+    Rust (66,037 :: 0) : 8,406,500 ns
+    Rust (66,037 :: 0) : 8,970,800 ns
+    Rust (66,037 :: 0) : 8,625,800 ns
+
+JNI, called LINE times with empty string, returns without doing anything (~3.6)
+    Rust (66,037 :: 0) : 3,585,800 ns
+    Rust (66,037 :: 0) : 3,902,500 ns
+    Rust (66,037 :: 0) : 3,710,400 ns
+    Rust (66,037 :: 0) : 3,373,300 ns
+    Rust (66,037 :: 0) : 3,406,200 ns
+
+JNI, called LINE times real string string, convert it, returns without doing anything
+    Rust (66,037 :: 52,179) : 55,846,600 ns
+    Rust (66,037 :: 52,179) : 55,120,100 ns
+    Rust (66,037 :: 52,179) : 53,428,900 ns
+    Rust (66,037 :: 52,179) : 59,981,500 ns
+
+====
+
+Where is the time spent?
+
+J - the jump (each line)
+C - convert data from java to rust (each line)
+Z - build WordSegmenter (idealy once)
+S - build Segmenter (each line)
+W - Segmenter.for each (each word)
+====
+
+66,037 :: 1,255,275
+L         N
+
+JNI IDEAL:
+J*L + C*L + Z + S*L + W*N = ?
+
+=================================================================
+JNI: Locale and WordSegmenter created for each string, from Java:
+J*L + C*L + Z*L + S*L + W*N = 135
+
+JNI: StringJoiner, only called once, with the full file, from Java
+   J + C + Z + S + W*N = 32
+
+JNI: StringJoiner, only called once, with the full file, then LINE times with empty string
+J*L + C + C("")*L + Z*L + S*L + W*N = 91
+
+StringJoiner, only called once, with the full file, then LINE times with empty string
+In Rust test if string is empty
+J*L + C + Z + S + W*N = 40
+
+JNI, called LINE times with empty string:
+J*L + C*L = 8.6
+
+JNI, called LINE times with empty string, returns without doing anything (just the jump)
+J*L = 3.6
+
+JNI, called LINE times real string string, convert it, returns without doing anything
+J*L + C*L = 55
+
+RUST, WordSegmenter in loop:
+Z*L + S*L + W*N = 68
+
+RUST, WordSegmenter out of loop:
+Z + S*L + W*N = 20
+
+JNI IDEAL:
+J*L + C*L + Z + S*L + W*N = ?
+
+====
+
+L*(X) + W*N = 135
+   X  + W*N = 32
+LX-X = 135-32 = 133
+X(L-1) = 133
+X = 133/(L-1)
+
+X =~ 133,000,000/66,000 = 2015
+!!! J + C + Z + S =~ 2015 ns
+
+W = (32 - X)/N
+!!! W =~ (32,000,000 - 2015)/1,240,748 =~ 26 ns
+
+===
+
+J*L + C*L + Z*L + S*L + W*N = 135
+            Z*L + S*L + W*N = 68
+J*L + C*L = 135-68 = 67
+
+!!! J + C =~ 67,000,000/66,000 =~ 1015 ns
+
+===
+
+Z*L + S*L + W*N = 68
+  Z + S*L + W*N = 20
+Z*(L-1) = 48
+
+!!! Z =~ 48,000,000/66,000 =~ 727 ns
+
+S =~ (68-W*N-Z*L)/L
+!!! S =~ (68,000,000 - 1,255,275*26 - 48*66,000)/66,000 =~ 487.8 ns
+
+===
+
+J*L = 40
+J =~ 40,000,000 / 66,000 =~ 606 ns
+===
+
+JNI IDEAL:
+(J+C)*L + Z + S*L + W*N = ?
+(J+C)*L     + Z   + S*L          + W*N          = ?
+1015*66,000 + 727 + 487.8*66,000 + 1,255,275*26 = 131,822,677
+ 66,990,000 + 727 + 32,194,800   + 32,637,150   = 131,822,677
+
+Z + S*L + W*N = 20
+
+===
+
+This executed LINE times: ~ 8.6-3.6 =~ 5
+
+//  let rust_str: String =
+//      env.get_string(text).expect("Couldn't get java string!").into();
+
+
+PURE Java (ICU4J): 70
+
+Rust: zero conversion:
+J*L = 3
+RUST, WordSegmenter out of loop, called from JNI:
+J*L + C(?) + Z + S*L + W*N = 20
+J*L +    0 + Z + S*L + W*N = 23
+
+C*L < 40
+Current 55
