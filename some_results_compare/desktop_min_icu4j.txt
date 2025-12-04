@@ -1,0 +1,18 @@
+On desktop, run Java tests calling ICU4J, not Rust.
+
+In min_icu4j
+```
+mvn -q package
+```
+
+    ICU4J(66,037 :: 1,189,238) : 81,769,400 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 62,787,100 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 79,575,700 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 58,896,100 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 83,607,400 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 60,781,400 ns // rebuilt BreakIterator
+
+    ICU4J(66,037 :: 1,189,238) : 75,418,200 ns // reused BreakIterator
+    ICU4J(66,037 :: 1,189,238) : 63,070,600 ns // rebuilt BreakIterator

@@ -1,3 +1,5 @@
+# Call WordBreakOptions::default(); inside the lines loop (for each line)
+# Created SegmentIterator in loop, for each line
 ICU4X(66,037 :: 1,255,275) : 20,434,000 ns // pure Rust
 ICU4X(66,037 :: 1,255,275) : 20,996,100 ns // pure Rust
 ICU4X(66,037 :: 1,255,275) : 21,402,100 ns // pure Rust

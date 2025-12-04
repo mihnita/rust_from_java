@@ -1,0 +1,18 @@
+On desktop, run Java tests calling Rust using (manual) JNI, not Diplomat.
+
+In call_jni\java
+```
+mvn -q package
+```
+
+  Rust ptr (66,037 :: 1,255,275) : 171,852,500 ns
+  Rust all (66,037 :: 1,255,275) : 93,053,400 ns
+
+  Rust ptr (66,037 :: 1,255,275) : 80,465,400 ns
+  Rust all (66,037 :: 1,255,275) : 96,956,700 ns
+
+  Rust ptr (66,037 :: 1,255,275) : 80,661,800 ns
+  Rust all (66,037 :: 1,255,275) : 94,209,000 ns
+
+  Rust ptr (66,037 :: 1,255,275) : 78,035,300 ns
+  Rust all (66,037 :: 1,255,275) : 93,484,500 ns

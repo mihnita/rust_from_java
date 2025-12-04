@@ -1,0 +1,28 @@
+Logcat: package:mine  tag:System.out
+
+EMULATOR: Pixel 9 Pro, API 36 (Google Play Intel x86_64 Atom System Image):
+
+---------------------------- PROCESS STARTED (8382) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 375,854,500 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 1,190,167,700 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 81,310,700 ns
+  Rust all (66,037 :: 1,255,275) : 136,731,300 ns
+---------------------------- PROCESS ENDED (8382) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (8616) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 357,171,300 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 507,910,000 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 81,769,900 ns
+  Rust all (66,037 :: 1,255,275) : 143,002,300 ns
+---------------------------- PROCESS ENDED (8616) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (8846) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 457,673,300 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 355,588,500 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 81,876,500 ns
+  Rust all (66,037 :: 1,255,275) : 141,045,400 ns
+---------------------------- PROCESS ENDED (8846) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (9079) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 374,880,700 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 335,655,300 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 80,737,500 ns
+  Rust all (66,037 :: 1,255,275) : 147,791,400 ns
+---------------------------- PROCESS ENDED (9079) for package net.mihainita.callingrust ----------------------------

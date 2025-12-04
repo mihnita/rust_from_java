@@ -1,0 +1,34 @@
+Logcat: package:mine  tag:System.out
+
+REAL DEVICE: Pixel 10 Pro, API 36:
+
+---------------------------- PROCESS STARTED (25400) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 379,705,001 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 465,084,558 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 107,693,385 ns
+  Rust all (66,037 :: 1,255,275) : 169,352,292 ns
+---------------------------- PROCESS ENDED (25400) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (26459) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 387,548,854 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 489,286,068 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 104,429,115 ns
+  Rust all (66,037 :: 1,255,275) : 167,346,615 ns
+---------------------------- PROCESS ENDED (26459) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (27134) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 398,125,990 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 506,522,110 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 109,580,260 ns
+  Rust all (66,037 :: 1,255,275) : 169,513,698 ns
+---------------------------- PROCESS ENDED (27134) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (27650) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 382,241,589 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 538,724,193 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 106,529,454 ns
+  Rust all (66,037 :: 1,255,275) : 165,693,803 ns
+---------------------------- PROCESS ENDED (27650) for package net.mihainita.callingrust ----------------------------
+---------------------------- PROCESS STARTED (28310) for package net.mihainita.callingrust ----------------------------
+  ICU4J(66,037 :: 1,189,238) : 382,598,334 ns // reused BreakIterator
+  ICU4J(66,037 :: 1,189,238) : 530,215,886 ns // rebuilt BreakIterator
+  Rust ptr (66,037 :: 1,255,275) : 107,094,740 ns
+  Rust all (66,037 :: 1,255,275) : 174,573,438 ns
+---------------------------- PROCESS ENDED (28310) for package net.mihainita.callingrust ----------------------------

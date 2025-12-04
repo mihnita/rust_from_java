@@ -1,0 +1,6 @@
+﻿AndroidCallingRust Calling my JNI implementation from Android
+call_jni Calling my JNI implementation on desktop
+min_icu4j ICU4J: only what's needed, data+classes (unused methods still there)
+my_rust_lib Minimal Rust Hello world compiled for Android. Just build, not tested. Obsoleted by AndroidCallingRust.
+rust_only_seg Testing the Rust segmentation. No JNI, no Android, just Desktop.
+some_results_compare Compare results for the (manual) JNI implementation
